@@ -50,22 +50,26 @@ with tab_chat:
         if not question.strip():
             st.warning("Escribe una pregunta antes de consultar.")
         else:
-            with st.spinner("Analizando resultados del proyecto..."):
-                result = answer_question(
-                    question=question,
-                    model_name=model_name,
-                    force_external=use_external
-                )
+            try:
+                with st.spinner("Analizando resultados del proyecto..."):
+                    result = answer_question(
+                        question=question,
+                        model_name=model_name,
+                        force_external=use_external
+                    )
 
-            st.subheader("Respuesta del agente")
-            st.write(result["answer"])
+                st.subheader("Respuesta del agente")
+                st.write(result["answer"])
 
-            if show_debug:
-                st.markdown("**Detalle técnico**")
-                st.write({
-                    "used_external_context": result["used_external_context"],
-                    "model_name": model_name
-                })
+                if show_debug:
+                    st.markdown("**Detalle técnico**")
+                    st.write({
+                        "used_external_context": result["used_external_context"],
+                        "model_name": model_name
+                    })
+
+            except Exception as e:
+                st.error(f"Ocurrió un error al consultar el agente: {str(e)}")
 
 with tab_concepts:
     st.subheader("Modelo IA tradicional vs Agente IA")

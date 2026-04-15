@@ -1,0 +1,12 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY requirements_agent.txt .
+RUN pip install --no-cache-dir -r requirements_agent.txt
+
+COPY . .
+
+ENV PYTHONUNBUFFERED=1
+
+CMD ["bash", "run_agent.sh"]
