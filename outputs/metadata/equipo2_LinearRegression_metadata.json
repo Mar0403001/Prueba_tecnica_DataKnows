@@ -1,0 +1,12 @@
+{
+    "target": "equipo2",
+    "selected_model": "LinearRegression",
+    "features": [
+        "x",
+        "z"
+    ],
+    "train_start": "2010-01-01",
+    "train_end": "2020-11-01",
+    "test_start": "2020-12-01",
+    "test_end": "2023-08-01"
+}

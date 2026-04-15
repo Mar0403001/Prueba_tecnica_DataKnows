@@ -1,0 +1,5 @@
+target,model,MAE,RMSE,R2,MAPE_pct
+equipo1,LinearRegression,81.1072,100.7316,0.1363,13.1097
+equipo1,RandomForest,92.995,114.5015,-0.116,14.7075
+equipo2,LinearRegression,33.8363,42.4374,0.9259,3.0754
+equipo2,RandomForest,73.5275,115.5687,0.4506,5.9006
