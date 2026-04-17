@@ -74,7 +74,7 @@ def run_forecast(forecast_horizon: int = 6, plot: bool = False, verbose: bool = 
     future_dates = pd.date_range(
         start=last_date,
         periods=forecast_horizon + 1,
-        freq="M"
+        freq="ME"
     )[1:]
 
     df_future = pd.DataFrame({
